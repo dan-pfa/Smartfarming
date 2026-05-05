@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anbieter Smart Farming – Handout</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap');
+
+:root {
+–green-dark:   #37492E;
+–green-mid:    #5a7a4a;
+–green-light:  #E1EDE4;
+–green-pale:   #f0f6f1;
+–orange:       #E8845A;
+–text:         #1a1a1a;
+–dash:         #37492E;
+}
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+background: #d8e8d8;
+font-family: ‘Source Sans 3’, sans-serif;
+color: var(–text);
+padding: 24px 16px 48px;
+}
+
+/* ── page tabs ── */
+.tabs {
+display: flex;
+gap: 8px;
+margin-bottom: 16px;
+justify-content: center;
+}
+.tab {
+padding: 8px 28px;
+border: 2px solid var(–green-dark);
+background: transparent;
+color: var(–green-dark);
+font-family: ‘Source Sans 3’, sans-serif;
+font-weight: 700;
+font-size: 13px;
+letter-spacing: .08em;
+text-transform: uppercase;
+cursor: pointer;
+border-radius: 2px;
+transition: background .2s, color .2s;
+}
+.tab.active {
+background: var(–green-dark);
+color: #fff;
+}
+
+/* ── handout page ── */
+.page {
+display: none;
+max-width: 780px;
+margin: 0 auto;
+background: var(–green-light);
+border-radius: 4px;
+overflow: hidden;
+position: relative;
+box-shadow: 0 4px 32px rgba(0,0,0,.18);
+}
+.page.active { display: block; }
+
+/* background blob – right side */
+.page::before {
+content: ‘’;
+position: absolute;
+right: -60px; top: 80px;
+width: 420px; height: 600px;
+background: rgba(90,122,74,.13);
+border-radius: 50% 30% 60% 40% / 40% 50% 60% 50%;
+pointer-events: none;
+}
+
+/* ── header ── */
+.header {
+display: flex;
+align-items: flex-start;
+padding: 28px 36px 0 24px;
+gap: 0;
+}
+.tree-icon {
+width: 90px;
+flex-shrink: 0;
+margin-top: -4px;
+}
+.main-title {
+font-family: ‘Libre Baskerville’, serif;
+font-size: 42px;
+font-weight: 400;
+color: var(–green-dark);
+line-height: 1.1;
+text-align: center;
+flex: 1;
+padding: 8px 0 20px;
+}
+
+/* ── dashed separator ── */
+.sep {
+border: none;
+border-top: 2px dashed var(–dash);
+margin: 0 0 0 0;
+opacity: .6;
+}
+
+/* ── section: firm intro ── */
+.firm-intro {
+padding: 14px 36px 10px 36px;
+}
+.firm-label {
+font-family: ‘Source Sans 3’, sans-serif;
+font-weight: 700;
+font-size: 15px;
+letter-spacing: .12em;
+color: var(–text);
+margin-bottom: 4px;
+}
+.firm-desc {
+font-size: 13.5px;
+line-height: 1.55;
+color: var(–text);
+}
+
+/* ── two-column middle ── */
+.mid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+border-top: 2px dashed var(–dash);
+border-bottom: 2px dashed var(–dash);
+margin: 0;
+}
+.col {
+padding: 14px 20px 14px 36px;
+}
+.col:first-child {
+border-right: none;
+}
+.col:last-child {
+padding-left: 24px;
+}
+.col-title {
+font-family: ‘Source Sans 3’, sans-serif;
+font-weight: 700;
+font-size: 13px;
+letter-spacing: .12em;
+text-transform: uppercase;
+color: var(–text);
+margin-bottom: 10px;
+}
+.col-intro {
+font-size: 13px;
+margin-bottom: 8px;
+line-height: 1.4;
+}
+
+/* ── interactive bullet ── */
+.bullet-list {
+list-style: none;
+padding: 0;
+margin: 0;
+}
+.bullet-list li {
+position: relative;
+padding-left: 14px;
+margin-bottom: 5px;
+font-size: 13px;
+line-height: 1.45;
+}
+.bullet-list li::before {
+content: ‘•’;
+position: absolute;
+left: 0;
+color: var(–text);
+}
+
+/* clickable bullet */
+.has-detail {
+cursor: pointer;
+}
+.has-detail .bullet-text {
+border-bottom: 1px dashed var(–green-mid);
+display: inline;
+transition: color .15s;
+}
+.has-detail:hover .bullet-text,
+.has-detail.open .bullet-text {
+color: var(–green-dark);
+}
+.detail-badge {
+display: inline-block;
+width: 14px; height: 14px;
+background: var(–green-mid);
+color: #fff;
+border-radius: 50%;
+font-size: 9px;
+font-weight: 700;
+text-align: center;
+line-height: 14px;
+margin-left: 4px;
+vertical-align: middle;
+transition: background .15s, transform .15s;
+flex-shrink: 0;
+}
+.has-detail.open .detail-badge {
+background: var(–green-dark);
+transform: rotate(45deg);
+}
+
+/* popup panel */
+.detail-panel {
+display: none;
+background: #fff;
+border-left: 3px solid var(–green-dark);
+border-radius: 0 3px 3px 0;
+padding: 10px 12px;
+margin-top: 6px;
+font-size: 12.5px;
+line-height: 1.55;
+color: #333;
+box-shadow: 2px 2px 8px rgba(0,0,0,.1);
+animation: slideIn .15s ease;
+}
+.has-detail.open .detail-panel { display: block; }
+
+@keyframes slideIn {
+from { opacity: 0; transform: translateY(-4px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── bottom sections ── */
+.bottom {
+display: grid;
+grid-template-columns: 1fr 1fr;
+border-bottom: 2px dashed var(–dash);
+}
+.bottom-col {
+padding: 12px 20px 12px 36px;
+}
+.bottom-col:last-child { padding-left: 24px; }
+.bottom-col .col-title { margin-bottom: 6px; }
+.bottom-text {
+font-size: 13px;
+line-height: 1.55;
+}
+
+/* ── footer ── */
+.footer {
+padding: 10px 36px 18px;
+display: flex;
+align-items: baseline;
+gap: 16px;
+}
+.footer .col-title { margin: 0; }
+.footer .bottom-text { font-size: 12.5px; }
+
+/* ── tree illustration bottom ── */
+.trees-bottom {
+position: absolute;
+right: 20px;
+bottom: 50px;
+display: flex;
+gap: 4px;
+align-items: flex-end;
+opacity: .85;
+}
+
+/* hint */
+.hint {
+text-align: center;
+font-size: 11.5px;
+color: var(–green-dark);
+margin-bottom: 10px;
+opacity: .75;
+letter-spacing: .04em;
+}
+</style>
+
+</head>
+<body>
+
+<!-- SVG tree sprite (reused via <use>) -->
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- big tree -->
+    <g id="tree-big">
+      <ellipse cx="38" cy="38" rx="30" ry="32" fill="#5a7a4a" opacity=".9"/>
+      <ellipse cx="38" cy="24" rx="22" ry="22" fill="#4a6a3a"/>
+      <rect x="33" y="66" width="10" height="22" fill="#c87040" rx="2"/>
+    </g>
+    <!-- small tree -->
+    <g id="tree-sm">
+      <ellipse cx="18" cy="20" rx="15" ry="16" fill="#5a7a4a" opacity=".85"/>
+      <ellipse cx="18" cy="11" rx="11" ry="11" fill="#4a6a3a"/>
+      <rect x="14" y="33" width="7" height="12" fill="#c87040" rx="1"/>
+    </g>
+    <!-- tiny sapling -->
+    <g id="sapling">
+      <ellipse cx="10" cy="13" rx="8" ry="9" fill="#7aaa5a" opacity=".8"/>
+      <rect x="8" y="20" width="4" height="8" fill="#c87040" rx="1"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="tabs">
+  <button class="tab active" onclick="showPage(0,this)">FarmBlick</button>
+  <button class="tab" onclick="showPage(1,this)">CLAAS</button>
+</div>
+
+<p class="hint">💡 Bullets mit gestrichelter Unterlinie anklicken für vollständige Beschreibung</p>
+
+<!-- ════════════════════════════════════════════════
+     PAGE 1 – FARMBLICK
+════════════════════════════════════════════════ -->
+
+<div class="page active" id="page-0">
+
+  <div class="header">
+    <svg class="tree-icon" viewBox="0 0 90 95" xmlns="http://www.w3.org/2000/svg">
+      <use href="#tree-big"/>
+    </svg>
+    <div class="main-title">Anbieter Smart Farming</div>
+  </div>
+
+  <div class="firm-intro">
+    <div class="firm-label">FARMBLICK</div>
+    <div class="firm-desc">
+      FarmBlick bietet und vermittelt in Zusammenarbeit mit bundesweiten Systempartnern alle digitalen Dienstleistungen zum Smart Farming – mit modernster Technik und geschultem Personal. Über eine App erhalten Nutzer Zugang zu einem Expertennetzwerk und persönlichen Tools zur Umsetzung von Precision Farming.
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <div class="mid">
+    <div class="col">
+      <div class="col-title">Hauptdienste</div>
+      <ul class="bullet-list">
+
+```
+    <li class="has-detail" onclick="toggle(this)">
+      <span class="bullet-text">Betriebsberatung</span>
+      <span class="detail-badge">+</span>
+      <div class="detail-panel">Individuelle Beratung landwirtschaftlicher Betriebe Schritt für Schritt zur digitalen Präzisionsbewirtschaftung.</div>
+    </li>
+
+    <li class="has-detail" onclick="toggle(this)">
+      <span class="bullet-text">Bodeninventarisierung &amp; -scanning</span>
+      <span class="detail-badge">+</span>
+      <div class="detail-panel">Kombination von Bodenscanner, Bodenproben und der FarmBlick-Community für teilflächenspezifische Düngung und Bodenbearbeitung.</div>
+    </li>
+
+    <li class="has-detail" onclick="toggle(this)">
+      <span class="bullet-text">FarmBlick-Community-App</span>
+      <span class="detail-badge">+</span>
+      <div class="detail-panel">Offene Smart-Farming-Plattform für viele Systemanbieter – importiert und verarbeitet Satellitendaten, Sensordaten, Bodenscanner, Bodenproben, Drohnenkarten, Ertragsdaten, Applikationskarten und Fahrspuren. Neu: Datenimport/-export aus dem John-Deere-Operationscenter.</div>
+    </li>
+
+    <li class="has-detail" onclick="toggle(this)">
+      <span class="bullet-text">Drohnendienstleistungen</span>
+      <span class="detail-badge">+</span>
+      <div class="detail-panel">GPS-Geotechnik, Vermessungs- und Analysetechnik; außerdem spezielle Dienste wie Rehkitzrettung mit Drohnen, Drohnen-Inspektionen für Industrie, Gebäude und PV-Anlagen.</div>
+    </li>
+
+    <li class="has-detail" onclick="toggle(this)">
+      <span class="bullet-text">Systempartner-Netzwerk</span>
+      <span class="detail-badge">+</span>
+      <div class="detail-panel">Bundesweites Netzwerk an Dienstleistern; zentrale Plattform ist die FarmBlick-Community-App zur Datenverwaltung, Kommunikation und Maschinentechnik-Datenübergabe.</div>
+    </li>
+
+  </ul>
+</div>
+
+<div class="col">
+  <div class="col-title">Community-App – verarbeitete Daten</div>
+  <ul class="bullet-list">
+    <li>Satellitendaten</li>
+    <li>Sensordaten</li>
+    <li>Bodenscanner &amp; Bodenproben</li>
+    <li>Drohnenkarten</li>
+    <li>Ertragsdaten</li>
+    <li>Applikationskarten &amp; Fahrspuren</li>
+    <li>Datenimport/-export aus dem John-Deere-Operationscenter <em>(neu)</em></li>
+  </ul>
+</div>
+```
+
+  </div>
+
+  <div class="bottom">
+    <div class="bottom-col">
+      <div class="col-title">Positionierung</div>
+      <p class="bottom-text">FarmBlick ist seit 2017 Anbieter für unabhängige digitale Lösungen rund um die smarte Landwirtschaft – herstellerunabhängig, Fokus auf gesunden Boden und effiziente Betriebsführung.</p>
+    </div>
+    <div class="bottom-col" style="position:relative">
+      <div class="trees-bottom">
+        <svg width="36" height="45" viewBox="0 0 36 45"><use href="#tree-sm"/></svg>
+        <svg width="36" height="45" viewBox="0 0 36 45"><use href="#tree-sm"/></svg>
+        <svg width="20" height="28" viewBox="0 0 20 28"><use href="#sapling"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="col-title">Quelle</div>
+    <div class="bottom-text">farmblick.de</div>
+  </div>
+
+</div><!-- /page-0 -->
+
+<!-- ════════════════════════════════════════════════
+     PAGE 2 – CLAAS
+════════════════════════════════════════════════ -->
+
+<div class="page" id="page-1">
+
+  <div class="header">
+    <svg class="tree-icon" viewBox="0 0 90 95" xmlns="http://www.w3.org/2000/svg">
+      <use href="#tree-big"/>
+    </svg>
+    <div class="main-title">Anbieter Smart Farming</div>
+  </div>
+
+  <div class="firm-intro">
+    <div class="firm-label">CLAAS</div>
+    <div class="firm-desc">
+      Kernplattform: <strong>CLAAS connect</strong> – ging zum 1. Oktober 2024 in über 30 Ländern live und bündelt Maschinenmanagement, Farm Management und Precision Farming in einer einzigen Plattform. CLAAS connect vernetzt Betriebsleiter, Maschinen, Mitarbeiter und Vertriebspartner durchgängig.
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <div class="mid">
+    <div class="col">
+      <div class="col-title">Module – CLAAS connect</div>
+      <ul class="bullet-list">
+
+```
+    <li class="has-detail" onclick="toggle(this)">
+      <span class="bullet-text">Farm connect</span>
+      <span class="detail-badge">+</span>
+      <div class="detail-panel">Betriebsführung &amp; Auftragsplanung.</div>
+    </li>
+
+    <li class="has-detail" onclick="toggle(this)">
+      <span class="bullet-text">Fleet connect</span>
+      <span class="detail-badge">+</span>
+      <div class="detail-panel">Automatische Dokumentation aller Maschinenaktivitäten anhand von Schlaggrenzen, Buchungsvorschläge, Verwaltung gemischter Flotten ohne manuelles Eingreifen.</div>
+    </li>
+
+    <li class="has-detail" onclick="toggle(this)">
+      <span class="bullet-text">Field connect</span>
+      <span class="detail-badge">+</span>
+      <div class="detail-panel">Precision Farming inkl. Applikationskarten &amp; digitales Geocenter.</div>
+    </li>
+
+  </ul>
+
+  <div class="col-title" style="margin-top:14px">Weitere Kerntechnologien</div>
+  <ul class="bullet-list">
+
+    <li class="has-detail" onclick="toggle(this)">
+      <span class="bullet-text">TELEMATICS</span>
+      <span class="detail-badge">+</span>
+      <div class="detail-panel">Telemetrielösung für ständigen Datenaustausch zwischen Büro und Maschinen – auch bei gemischten Flotten.</div>
+    </li>
+
+    <li class="has-detail" onclick="toggle(this)">
+      <span class="bullet-text">GPS PILOT CEMIS 1200</span>
+      <span class="detail-badge">+</span>
+      <div class="detail-panel">System für automatisches Lenken und Precision Farming – verhindert Überlappungen und Fehlstellen über definierte Fahrspuren und Applikationskarten.</div>
+    </li>
+
+    <li class="has-detail" onclick="toggle(this)">
+      <span class="bullet-text">CEMOS</span>
+      <span class="detail-badge">+</span>
+      <div class="detail-panel">Fahrerassistenzsystem für Mähdrescher, Feldhäcksler und Traktoren.</div>
+    </li>
+
+    <li class="has-detail" onclick="toggle(this)">
+      <span class="bullet-text">365FarmNet</span>
+      <span class="detail-badge">+</span>
+      <div class="detail-panel">Herstellerunabhängige Software für Pflanzenbau, Betriebsführung, Flottenmanagement, Precision Farming und Herdenmanagement – mit Schnittstellen zu anderen Maschinenherstellern, Pflanzenschutz- und Düngerproduzenten.</div>
+    </li>
+
+  </ul>
+</div>
+
+<div class="col">
+  <div class="col-title">Support-Modell</div>
+  <p class="col-intro">Regionale Digitalspezialisten der Vertriebspartner bieten Vor-Ort-Support; buchbar über unterschiedliche <strong>DIGITAL CARE Pakete</strong>.</p>
+
+  <div class="col-title" style="margin-top:14px">CLAAS connect – Übersicht</div>
+  <ul class="bullet-list">
+    <li>Maschinenmanagement</li>
+    <li>Farm Management</li>
+    <li>Precision Farming</li>
+    <li>Verfügbar in 30+ Ländern seit Oktober 2024</li>
+    <li>Vernetzt: Betriebsleiter · Maschinen · Mitarbeiter · Vertriebspartner</li>
+  </ul>
+</div>
+```
+
+  </div>
+
+  <div class="bottom">
+    <div class="bottom-col">
+      <div class="col-title">Positionierung</div>
+      <p class="bottom-text">CLAAS connect bündelt alle Bereiche in einer Plattform – herstellergebunden, aber mit Schnittstellen über 365FarmNet zu anderen Anbietern. Regionaler Support durch Vertriebspartner.</p>
+    </div>
+    <div class="bottom-col" style="position:relative">
+      <div class="trees-bottom">
+        <svg width="36" height="45" viewBox="0 0 36 45"><use href="#tree-sm"/></svg>
+        <svg width="36" height="45" viewBox="0 0 36 45"><use href="#tree-sm"/></svg>
+        <svg width="20" height="28" viewBox="0 0 20 28"><use href="#sapling"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="col-title">Quelle</div>
+    <div class="bottom-text">claas.com</div>
+  </div>
+
+</div><!-- /page-1 -->
+
+<script>
+function showPage(idx, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + idx).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggle(el) {
+  const wasOpen = el.classList.contains('open');
+  // close all in same list
+  el.closest('ul').querySelectorAll('.has-detail.open').forEach(x => x.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+</script>
+
+</body>
+</html>
